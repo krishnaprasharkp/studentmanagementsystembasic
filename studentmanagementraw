@@ -1,0 +1,109 @@
+#include <iostream>
+using namespace std;
+
+void addStudent(int id[], string name[], int marks[], int *c)
+{
+    cout << "Enter Student ID: ";
+    cin >> id[*c];
+
+    cout << "Enter Student Name: ";
+    cin >> name[*c];
+
+    cout << "Enter Marks: ";
+    cin >> marks[*c];
+
+    *c = *c + 1;
+
+    cout << "Student Added\n";
+}
+
+void viewStudent(int id[], string name[], int marks[], int c)
+{
+    if(c == 0)
+    {
+        cout << "No Students\n";
+    }
+    else
+    {
+        for(int i = 0; i < c; i++)
+        {
+            cout << id[i] << "  " << name[i] << "  " << marks[i] << endl;
+        }
+    }
+}
+
+void result(int id[], string name[], int marks[], int c)
+{
+    int searchId;
+    int f = 0;
+
+    cout << "Enter Student ID: ";
+    cin >> searchId;
+
+    for(int i = 0; i < c; i++)
+    {
+        if(id[i] == searchId)
+        {
+            cout << "Name: " << name[i] << endl;
+            cout << "Marks: " << marks[i] << endl;
+
+            if(marks[i] >= 40)
+            {
+                cout << "Result: Pass\n";
+            }
+            else
+            {
+                cout << "Result: Fail\n";
+            }
+
+            f = 1;
+        }
+    }
+
+    if(f == 0)
+    {
+        cout << "Student Not Found\n";
+    }
+}
+
+int main()
+{
+    int id[100];
+    string name[100];
+    int marks[100];
+    int count = 0;
+    int ch;
+
+    while(true)
+    {
+        cout << "\n1 Add Student\n";
+        cout << "2 View Students\n";
+        cout << "3 Calculate Result\n";
+        cout << "4 Exit\n";
+        cout << "Enter: ";
+        cin >> ch;
+
+        if(ch == 1)
+        {
+            addStudent(id, name, marks, &count);
+        }
+        else if(ch == 2)
+        {
+            viewStudent(id, name, marks, count);
+        }
+        else if(ch == 3)
+        {
+            result(id, name, marks, count);
+        }
+        else if(ch == 4)
+        {
+            break;
+        }
+        else
+        {
+            cout << "Wrong Choice\n";
+        }
+    }
+
+
+}
